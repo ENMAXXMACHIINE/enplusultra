@@ -291,7 +291,7 @@ footer a.cta-link{color:var(--cta-on-dark)}
 
 /* DM kit */
 #dmkit{display:none}
-body.kit #dmkit{display:block}
+body.kit #dmkit{display:none!important}
 body.kit #venue{display:none}
 .kit-hero{padding-top:88px;padding-bottom:6px}
 .kit-hero h1{font-size:clamp(2.4rem,8vw,4.2rem)}
@@ -345,7 +345,7 @@ body.kit #venue{display:none}
     <div class="brand">Aseem <span>Bradley</span> · Charlotte</div>
     <div class="toggle" role="group" aria-label="Page view">
       <button id="btn-venue" aria-pressed="true" type="button">Venue offer</button>
-      <button id="btn-kit" aria-pressed="false" type="button">DM kit</button>
+      
     </div>
   </div>
 </div>
@@ -849,7 +849,7 @@ body.kit #venue{display:none}
   var $ = function(id){ return document.getElementById(id); };
 
   /* ---- view toggle ---- */
-  var btnVenue = $("btn-venue"), btnKit = $("btn-kit");
+  var btnVenue = $("btn-venue"), btnKit = $("btn-kit") || document.createElement("button");
   function setView(kit){
     document.body.classList.toggle("kit", kit);
     btnVenue.setAttribute("aria-pressed", String(!kit));
